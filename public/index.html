@@ -1397,7 +1397,7 @@ function renderMessages(messages){
   const welcome=document.createElement("div");welcome.className="welcome";welcome.id="welcome";
   const kicker=document.createElement("div");kicker.className="welcome-kicker";kicker.textContent="YOUR CREATIVE AI WORKSPACE";
   const title=document.createElement("h1");title.textContent="Halo, mau bikin apa hari ini?";
-  const description=document.createElement("p");description.textContent="Teman coding untuk Lua dan Lucifer API. Mulai dari ide, eksplorasi dokumentasi, sampai debugging script.";
+  const description=document.createElement("p");description.textContent=activeMode==="lucifer"?"Mode PC · Asisten scripting Lua untuk Lucifer API.":"Mode HP · Asisten scripting Lua untuk GENTAHAX MCP.";
   const suggestions=document.createElement("div");suggestions.className="welcome-suggestions";
   [["⌘","Bantu debug kode","Cari dan perbaiki bug di script gw"],["✳","Buat script Lua","Bantu gw bikin script Lua"],["⌁","Jelaskan API","Jelaskan cara menggunakan Lucifer API"]].forEach(([symbol,label,prompt])=>{const card=document.createElement("button");card.type="button";card.className="welcome-suggestion";const icon=document.createElement("span");icon.className="welcome-suggestion-icon";icon.textContent=symbol;const copy=document.createElement("span");copy.className="welcome-suggestion-copy";const strong=document.createElement("strong");strong.textContent=label;const small=document.createElement("small");small.textContent=prompt;copy.append(strong,small);const arrow=document.createElement("span");arrow.className="welcome-suggestion-arrow";arrow.textContent="↗";card.append(icon,copy,arrow);card.addEventListener("click",()=>{input.value=prompt;input.focus();input.dispatchEvent(new Event("input",{bubbles:true}));});suggestions.appendChild(card)});
   welcome.append(kicker,title,description,suggestions);chat.appendChild(welcome);return;
@@ -1873,6 +1873,7 @@ form.addEventListener("submit",async e=>{
  const active=currentChat();
  active.messages[active.messages.length-1].attachments=attachmentsToSend.map(file=>({name:file.name,mimeType:file.mimeType,size:file.size}));
  selectedAttachments.forEach(file=>{if(file.previewUrl)URL.revokeObjectURL(file.previewUrl)});selectedAttachments=[];renderAttachmentTray();
+ if(activeMode==="gentahax"){add("Mode Gentahax sudah dipilih. Namun koneksi GENTAHAX MCP belum dipasang ke backend DanKudo, jadi pesan ini belum dikirim ke Lucifer maupun diproses MCP.","assistant");return}
  if(!active.serverId)active.serverId=crypto.randomUUID();
  const jobId=crypto.randomUUID();
  const pending={role:"assistant",content:"",jobId,status:"queued"};
